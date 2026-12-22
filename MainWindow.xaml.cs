@@ -166,7 +166,12 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
     {
-        _taskbarService.HideTaskbar();
+        // Preserva o estado original real da taskbar mesmo após reinicialização abrupta do Windows
+        int? persistedState = _config.TaskbarHiddenByDock ? _config.OriginalTaskbarState : null;
+        _taskbarService.HideTaskbar(persistedState);
+        _config.OriginalTaskbarState = _taskbarService.OriginalTaskbarState;
+        _config.TaskbarHiddenByDock = true;
+        SaveConfiguration();
 
         await Task.Delay(120);
 
@@ -206,6 +211,9 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         _audioService.Dispose();
         _appBarService.Dispose();
         _taskbarService.Dispose();
+
+        _config.TaskbarHiddenByDock = false;
+        SaveConfiguration();
     }
 
     private void ScheduleWindowRefresh()

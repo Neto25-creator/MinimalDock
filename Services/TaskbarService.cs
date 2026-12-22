@@ -21,6 +21,7 @@ public sealed class TaskbarService : IDisposable
 
     public bool IsTaskbarHidden => _isHidden;
     public bool IsPeekingTray => _isPeekingTray;
+    public int OriginalTaskbarState => _originalTaskbarState;
 
     public void SetTrayPeek(bool show)
     {
@@ -31,11 +32,12 @@ public sealed class TaskbarService : IDisposable
         SetAllTaskbarsVisibility(visible: show);
     }
 
-    public void HideTaskbar()
+    public void HideTaskbar(int? persistedOriginalState = null)
     {
         if (!_savedOriginalState)
         {
-            _originalTaskbarState = GetTaskbarState();
+            // Se a sessão anterior encerrou/reiniciou com a dock ativa, preserva o estado original real salvo em disco
+            _originalTaskbarState = persistedOriginalState ?? GetTaskbarState();
             _savedOriginalState = true;
         }
 
@@ -83,6 +85,8 @@ public sealed class TaskbarService : IDisposable
     {
         SetAllTaskbarsVisibility(visible: true);
         SetTaskbarState(originalState);
+        // Garante que o Windows 11 mantenha a barra visível após desativar o autohide
+        SetAllTaskbarsVisibility(visible: true);
     }
 
     public static void RunWatchdogLoop(int parentPid, int originalState)

@@ -8,7 +8,7 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>MinimalDock</AssemblyName>
     <RootNamespace>MinimalDock</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Product>MinimalDock</Product>
     <Description>Dock minimalista e leve para Windows 11</Description>
 

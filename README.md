@@ -15,8 +15,8 @@ Substitui a barra de tarefas padrão com segurança, animações fluidas de até
 
 <br />
 
-<a href="https://github.com/Neto25-creator/MinimalDock/releases/latest/download/MinimalDock-Setup-1.0.0.exe">
-  <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20%20BAIXAR%20INSTALADOR%20(.EXE)-v1.0.0%20%E2%80%A2%20Windows%2011%20x64-141519?style=for-the-badge&labelColor=2563EB" alt="Baixar MinimalDock Setup (.exe)" height="44" />
+<a href="https://github.com/Neto25-creator/MinimalDock/releases/latest/download/MinimalDock-Setup-1.0.1.exe">
+  <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20%20BAIXAR%20INSTALADOR%20(.EXE)-v1.0.1%20%E2%80%A2%20Windows%2011%20x64-141519?style=for-the-badge&labelColor=2563EB" alt="Baixar MinimalDock Setup (.exe)" height="44" />
 </a>
 
 <br />
@@ -121,7 +121,7 @@ flowchart TD
 ## Instalação e Uso
 
 ### Instalação Recomendada (`.exe`)
-1. Clique no botão **Baixar Instalador** no topo desta página (`MinimalDock-Setup-1.0.0.exe`).
+1. Clique no botão **Baixar Instalador** no topo desta página (`MinimalDock-Setup-1.0.1.exe`).
 2. Execute o instalador (não exige permissão de administrador; instala em `%LOCALAPPDATA%\Programs\MinimalDock`).
 3. Opcionalmente, marque **Iniciar automaticamente com o Windows**.
 
@@ -155,7 +155,7 @@ dotnet publish MinimalDock.csproj -c Release -r win-x64 --self-contained true -p
 # 2. Publicar o Watchdog ultraleve na mesma pasta (compartilha o runtime .NET)
 dotnet publish Watchdog/MinimalDock.Watchdog.csproj -c Release -r win-x64 --self-contained true -p:PublishReadyToRun=true -o dist/app
 
-# 3. (Opcional) Gerar o instalador MinimalDock-Setup-1.0.0.exe
+# 3. (Opcional) Gerar o instalador MinimalDock-Setup-1.0.1.exe
 & "$env:LOCALAPPDATA\Programs\Inno Setup 7\ISCC.exe" installer/MinimalDock.iss
 ```
 

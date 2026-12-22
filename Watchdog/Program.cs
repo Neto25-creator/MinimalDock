@@ -60,6 +60,7 @@ internal static class Program
                 lParam = new IntPtr(originalState)
             };
             SHAppBarMessage(ABM_SETSTATE, ref abd);
+            ShowWindow(primary, SW_SHOW);
         }
 
         IntPtr secondary = IntPtr.Zero;

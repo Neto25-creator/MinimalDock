@@ -1,5 +1,5 @@
 #define MyAppName "MinimalDock"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "MinimalDock"
 #define MyAppExeName "MinimalDock.exe"
 #define MyWatchdogExeName "MinimalDock.Watchdog.exe"
